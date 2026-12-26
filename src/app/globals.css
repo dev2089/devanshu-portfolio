@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --surface-primary: #f6f4ef;
+  --surface-secondary: #ece9e1;
+  --ink-primary: #141413;
+  --ink-muted: #5a5852;
+  --accent-signal: #c2410c;
+  --border-hairline: rgba(20, 20, 19, 0.12);
+}
+
+html {
+  background-color: var(--surface-primary);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--surface-primary);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+.btn-tactile {
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-tactile:active { transform: scale(0.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .ledger-row { transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .ledger-row:hover { background-color: rgba(20, 20, 19, 0.035); }
+  .ledger-row:hover .ledger-arrow { transform: translateX(4px); color: var(--accent-signal); }
+  .btn-primary-signal:hover { background-color: #a6360a; }
+  .btn-secondary-ink:hover { background-color: #141413; color: #f6f4ef; }
+}
+
+.ledger-arrow {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes drawerEnter {
+  from { opacity: 0; transform: translateX(28px) scale(0.985); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes backdropEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes toastEnter {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-drawer-in { animation: drawerEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-backdrop-in { animation: backdropEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-toast-in { animation: toastEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-drawer-in, .animate-backdrop-in, .animate-toast-in { animation: none; }
+  .btn-tactile:active { transform: none; }
+}
