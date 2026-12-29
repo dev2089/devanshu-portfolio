@@ -1,43 +1,55 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Instrument_Serif,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Cormorant_Garamond, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  weight: ["500", "600", "700"],
+  variable: "--font-serif",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-mono",
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Devanshu Sharma — Builder, Systems Engineer & DEVRAYOG",
-  description:
-    "Defence-driven young builder using AI, software, and automation to solve real-world problems.",
-};
-
 export const viewport: Viewport = {
-  themeColor: "#F6F4EF",
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#060914" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f6fa" },
+  ],
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://devanshu-portfolio-psi.vercel.app"),
+  title: "Devanshu Sharma (dev2089) — AI Systems Builder & DEVRAYOG Studio",
+  description:
+    "Playable 3D WebGL2 portfolio and engineering proof index for Devanshu Sharma (dev2089): Swavlamban WAF-ML, Universal Ad Intel OS, KrayProof by DEVRAYOG, DIVYA Android 11, AI Mansion 3D, and 3× NDA Written track.",
+  openGraph: {
+    title: "Devanshu Sharma (dev2089) — AI Systems Builder & DEVRAYOG Studio",
+    description:
+      "Interactive 3D archipelago & fast recruiter proof index across 12 verified engineering and studio systems.",
+    type: "website",
+    url: "https://devanshu-portfolio-psi.vercel.app",
+  },
+  twitter: {
+    card: "summary",
+    title: "Devanshu Sharma (dev2089) — AI Systems Builder",
+    description:
+      "Playable 3D WebGL2 portfolio with 12 verified engineering stations & interactive demos.",
+  },
 };
 
 export default function RootLayout({
@@ -48,11 +60,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
     >
-      <body className="font-sans bg-paper text-obsidian antialiased selection:bg-signal/15 selection:text-obsidian">
-        {children}
-      </body>
+      <body className="antialiased selection:bg-sky-500/30">{children}</body>
     </html>
   );
 }
